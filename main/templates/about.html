@@ -1,46 +1,56 @@
-<!DOCTYPE html>
+{% extends 'base.html' %}
 {% load static %}
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us - My Shop</title>
-  <link rel="stylesheet" href="{% static 'css/about.css' %}">
-</head>
-<body>
-  <header>
-    <div class="logo">My Shop</div>
-    <nav>
-     <a href="{% url 'home' %}">Home</a>
-      <a href="{% url 'product' %}">Products</a>
-      <a href="#">About</a>
-      <a href="{% url 'contact' %}">Contact</a>
-    </nav>
-  </header>
 
-  <section class="about">
-    <h1>About Us</h1>
-    <p>Welcome to My Shop. We offer simple, quality products at fair prices.</p>
-    <p>Our goal is to make online shopping easy and enjoyable for everyone.</p>
-  </section>
+{% block title %}About Us — My Shop{% endblock %}
+{% block nav_about %}active{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/about.css' %}">{% endblock %}
 
-  <section class="features">
-    <div class="feature">
-      <h2>Great Prices</h2>
-      <p>Good value for every purchase.</p>
-    </div>
-    <div class="feature">
-      <h2>Fast Delivery</h2>
-      <p>Your order reaches you quickly.</p>
-    </div>
-    <div class="feature">
-      <h2>Friendly Support</h2>
-      <p>We are always happy to help.</p>
+{% block content %}
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Our story</span>
+      <h1>Shopping, with a little more care.</h1>
+      <p>We believe great products shouldn't be complicated to find — or expensive to love.</p>
     </div>
   </section>
 
-  <footer>
-    <p>&copy; 2026 My Shop. All rights reserved.</p>
-  </footer>
-</body>
-</html>
+  <section class="section">
+    <div class="container story">
+      <div class="story-art" aria-hidden="true">
+        <div class="story-tile"><img src="https://placehold.co/520x520/eef2ff/4f46e5?text=Made+for+everyday" alt=""></div>
+        <div class="story-stat"><strong>2020</strong><span>The year we started</span></div>
+      </div>
+      <div class="story-copy">
+        <span class="eyebrow">Who we are</span>
+        <h2>A small shop with big standards.</h2>
+        <p>My Shop began with a simple idea: offer a small, well-chosen range of products that people genuinely enjoy using. No endless browsing, no guesswork — just good things at fair prices.</p>
+        <p>Every item we carry is picked with care, and every order is handled as if it were our own. That's the whole idea.</p>
+        <a href="{% url 'contact' %}" class="btn btn-outline">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What we stand for</span>
+        <h2>Three simple promises</h2>
+      </div>
+      <div class="grid">
+        <div class="card feature-card"><span class="feature-icon">✦</span><h2>Great prices</h2><p>Good value for every purchase, with no hidden extras.</p></div>
+        <div class="card feature-card"><span class="feature-icon">↗</span><h2>Fast delivery</h2><p>Your order reaches you quickly and in perfect shape.</p></div>
+        <div class="card feature-card"><span class="feature-icon">♡</span><h2>Friendly support</h2><p>Real people, ready to help whenever you need us.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-band">
+      <div>
+        <h2>See what we have to offer</h2>
+        <p>Your next favourite is only a click away.</p>
+      </div>
+      <a href="{% url 'product' %}" class="btn btn-light">Browse products</a>
+    </div>
+  </section>
+{% endblock %}

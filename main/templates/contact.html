@@ -1,54 +1,55 @@
-<!DOCTYPE html>
+{% extends 'base.html' %}
 {% load static %}
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us - My Shop</title>
-  <link rel="stylesheet" href="{% static 'css/contact.css' %}">
-</head>
-<body>
-  <header>
-    <div class="logo">My Shop</div>
-    <nav>
-     <a href="{% url 'home' %}">Home</a>
-      <a href="{% url 'product' %}">Products</a>
-      <a href="{% url 'about' %}">About</a>
-      <a href="#">Contact</a>
-    </nav>
-  </header>
 
-  <section class="contact">
-    <h1>Contact Us</h1>
-    <p>Have a question? Send us a message and we will get back to you.</p>
+{% block title %}Contact Us — My Shop{% endblock %}
+{% block nav_contact %}active{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/contact.css' %}">{% endblock %}
 
-    <div class="contact-box">
-      <div class="details">
-        <h2>Our Details</h2>
-        <p>Email: hello@myshop.com</p>
-        <p>Phone: +1 555 123 4567</p>
-        <p>Address: 123 Main Street, City</p>
-      </div>
-
-      <form method="post" class="form">
-        {% csrf_token %}
-        <h2>Send a Message</h2>
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" placeholder="Your name">
-
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" placeholder="Your email">
-
-        <label for="message">Message</label>
-        <textarea id="message" name="message" rows="4" placeholder="Your message"></textarea>
-
-        <button type="submit">Send Message</button>
-      </form>
+{% block content %}
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Say hello</span>
+      <h1>We'd love to hear from you.</h1>
+      <p>Questions, feedback, or just want to chat? Drop us a message.</p>
     </div>
   </section>
 
-  <footer>
-    <p>&copy; 2026 My Shop. All rights reserved.</p>
-  </footer>
-</body>
-</html>
+  <section class="section">
+    <div class="container contact-box">
+      <aside class="card details">
+        <h2>Our details</h2>
+        <p>Prefer another way to reach us? Here's where to find us.</p>
+        <ul class="detail-list">
+          <li><span class="detail-icon">✉</span><div><strong>Email</strong><span>hello@myshop.com</span></div></li>
+          <li><span class="detail-icon">☎</span><div><strong>Phone</strong><span>+1 555 123 4567</span></div></li>
+          <li><span class="detail-icon">⌖</span><div><strong>Address</strong><span>123 Main Street, City</span></div></li>
+        </ul>
+        <div class="hours">
+          <strong>Support hours</strong>
+          <span>Mon – Fri · 9:00 – 18:00</span>
+        </div>
+      </aside>
+
+      <div class="card form-card">
+        <h2>Send a message</h2>
+        <p class="form-intro">Fill in the form and we'll get back to you as soon as we can.</p>
+        <form method="post" class="form">
+          {% csrf_token %}
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Your email" required>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Your message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+{% endblock %}
