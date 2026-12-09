@@ -6,15 +6,26 @@
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/product.css' %}">{% endblock %}
 
 {% block content %}
-  <section class="page-hero">
-    <div class="container">
-      <span class="eyebrow">The collection</span>
-      <h1>Products you'll love</h1>
-      <p>Simple, useful things — carefully picked and ready to ship.</p>
+  <section class="product-hero">
+    <div class="container product-hero-inner">
+      <div class="product-hero-copy">
+        <span class="eyebrow">The collection</span>
+        <h1>Products you'll <span>love.</span></h1>
+        <p>Simple, useful things — carefully picked, beautifully made, and ready to ship.</p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary">Browse collection</a>
+          <a href="{% url 'about' %}" class="btn btn-outline">Our story</a>
+        </div>
+        <div class="hero-proof"><strong>4</strong> curated picks &nbsp;·&nbsp; <strong>Free</strong> shipping over $50</div>
+      </div>
+      <div class="product-hero-photo">
+        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=85" alt="A curated rack of stylish products in a bright shop">
+        <div class="photo-badge">✦ &nbsp; New arrivals</div>
+      </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top: 40px;">
+  <section class="section" id="products" style="padding-top: 40px;">
     <div class="container">
       <div class="toolbar">
         <p class="result-count">Showing 4 products</p>
@@ -28,7 +39,7 @@
       <div class="grid product-grid">
         <article class="card product-card">
           <div class="product-media">
-            <img src="https://placehold.co/600x440/eef2ff/4f46e5?text=Product+One" alt="Product One">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80" alt="Product One — classic wristwatch">
             <span class="badge">Bestseller</span>
           </div>
           <div class="product-body">
@@ -39,7 +50,7 @@
         </article>
         <article class="card product-card">
           <div class="product-media">
-            <img src="https://placehold.co/600x440/f1f5f9/4338ca?text=Product+Two" alt="Product Two">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Product Two — wireless headphones">
             <span class="badge">New</span>
           </div>
           <div class="product-body">
@@ -50,7 +61,7 @@
         </article>
         <article class="card product-card">
           <div class="product-media">
-            <img src="https://placehold.co/600x440/eef2ff/6366f1?text=Product+Three" alt="Product Three">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="Product Three — sneakers">
           </div>
           <div class="product-body">
             <h2>Product Three</h2>
@@ -60,7 +71,7 @@
         </article>
         <article class="card product-card">
           <div class="product-media">
-            <img src="https://placehold.co/600x440/f1f5f9/4f46e5?text=Product+Four" alt="Product Four">
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80" alt="Product Four — camera">
           </div>
           <div class="product-body">
             <h2>Product Four</h2>

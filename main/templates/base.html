@@ -13,6 +13,7 @@
   {% block extra_css %}{% endblock %}
 </head>
 <body>
+  {% block site_header %}
   <header class="site-header">
     <div class="container header-inner">
       <a href="{% url 'home' %}" class="brand" aria-label="My Shop home">
@@ -34,6 +35,7 @@
       <a href="{% url 'login' %}" class="btn btn-outline btn-sm header-cta">Sign in</a>
     </div>
   </header>
+  {% endblock %}
 
   {% if messages %}
   <div class="container messages" role="status" aria-live="polite">
@@ -47,6 +49,7 @@
     {% block content %}{% endblock %}
   </main>
 
+  {% block site_footer %}
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -63,6 +66,7 @@
       <p class="copyright">&copy; 2026 My Shop. All rights reserved.</p>
     </div>
   </footer>
+  {% endblock %}
 
   <script>
     (function () {
